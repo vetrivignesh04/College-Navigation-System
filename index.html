@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCT Location Finder</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f0f4f8;
+}
+
+/* HEADER */
+header {
+    background: #002147;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header img {
+    width: 70px;
+}
+
+/* SEARCH */
+.search-box {
+    text-align: center;
+    margin: 20px;
+}
+
+.search-box input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid gray;
+}
+
+/* GRID */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 18px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    background: #137cd7;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="gct logo.JPG" alt="College Logo">
+    <h2>Government College of Technology (GCT)</h2>
+    <p>Coimbatore, Tamil Nadu</p>
+</header>
+<img src="college image.JPG" alt="College" width="1510" height="800">
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search location..." onkeyup="searchPlace()">
+</div>
+
+<div class="container" id="places">
+
+    <div class="card" onclick="openMap('auditorium')">Auditorium</div>
+    <div class="card" onclick="openMap('library')">Library</div>
+    <div class="card" onclick="openMap('canteen')">Canteen</div>
+    <div class="card" onclick="openMap('mainblock')">Main Block</div>
+    <div class="card" onclick="openMap('power')">Power House</div>
+
+    <div class="card" onclick="openMap('girlshostel')">Girls Hostel</div>
+    <div class="card" onclick="openMap('boyshostel')">Boys Hostel</div>
+    <div class="card" onclick="openMap('eie')">EIE / EEE Block</div>
+    <div class="card" onclick="openMap('production')">Production / IT Block</div>
+
+    <div class="card" onclick="openMap('mech')">Mech Block</div>
+    <div class="card" onclick="openMap('civil')">Civil Block</div>
+    <div class="card" onclick="openMap('ece')">ECE Block</div>
+    <div class="card" onclick="openMap('cse')">CSE Block</div>
+
+    <div class="card" onclick="openMap('glass')">Glass Building</div>
+    <div class="card" onclick="openMap('ground')">Playground</div>
+    <div class="card" onclick="openMap('workshop')">Workshop</div>
+    <div class="card" onclick="openMap('hydralic')">Hydralic Engineering Lab</div>
+    <div class="card" onclick="openMap('ncc')">NCC office</div>
+    <div class="card" onclick="openMap('gctalumni')">GCT Alumni Center</div>
+
+
+</div>
+
+<script>
+
+// MAP LINKS
+const locations = {
+    auditorium: "https://www.google.com/maps/place/GCT+Auditorium,+Anaikatti+Rd,+Tamil+Nadu+Agricultural+University,+P+N+Pudur,+Coimbatore,+Tamil+Nadu+641013/@11.0164114,76.9346928,869m/data=!3m1!1e3!4m15!1m8!3m7!1s0x3ba858dc08b4c8cd:0x69cdfad22433156e!2sGCT+Auditorium,+Anaikatti+Rd,+Tamil+Nadu+Agricultural+University,+P+N+Pudur,+Coimbatore,+Tamil+Nadu+641013!3b1!8m2!3d11.0188316!4d76.935903!16s%2Fg%2F11bvtgj1tm!3m5!1s0x3ba858dc08b4c8cd:0x69cdfad22433156e!8m2!3d11.0188316!4d76.935903!16s%2Fg%2F11bvtgj1tm",
+
+    library: "https://www.google.com/maps/place/Library+of+GCT/@11.0188743,76.935714,116m/data=!3m1!1e3!4m6!3m5!1s0x3ba858dc0ec4529b:0x3ce15547def38611!8m2!3d11.0189968!4d76.9359154!16s%2Fg%2F11c6q8377l",
+
+    canteen: "https://www.google.com/maps/place/GCT+canteen/@11.0186154,76.9350304,116m/data=!3m1!1e3!4m6!3m5!1s0x3ba858dbfb687e7d:0x90a406bbb31e9fa8!8m2!3d11.0189264!4d76.9350256!16s%2Fg%2F1tvgssbr",
+
+    mainblock: "https://www.google.com/maps/place/Principal+Block,GCT/@11.0183186,76.9356452,116m/data=!3m1!1e3!4m6!3m5!1s0x3ba858dc02418507:0x11136be0175379f4!8m2!3d11.0181945!4d76.9359684!16s%2Fg%2F11g6mgtdch",
+
+    ground: "https://www.google.com/maps/place/GCT+PlayGround/@11.0199103,76.9355135,434m/data=!3m1!1e3!4m6!3m5!1s0x3ba858dc268ca9b1:0x49035a0d54302e3f!8m2!3d11.0184255!4d76.9374557!16s%2Fg%2F11g6r2vj3w?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+
+    cse: "https://www.google.com/maps/dir//11.017587,76.9351/@11.0177343,76.935014,54m/data=!3m1!1e3!4m8!1m5!3m4!2zMTHCsDAxJzAzLjMiTiA3NsKwNTYnMDYuNCJF!8m2!3d11.017587!4d76.9351!4m1!3e2?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+    
+    ece: "https://www.google.com/maps/place/ECE+Block,+Tamil+Nadu+Agricultural+University,+P+N+Pudur,+Coimbatore,+Tamil+Nadu+641013/@11.017302,76.9346803,54m/data=!3m1!1e3!4m6!3m5!1s0x3ba858d94e31dd43:0xc660f17f2e7cac83!8m2!3d11.0173013!4d76.9349862!16s%2Fg%2F12hplw2g_?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+    
+    hydralic: "https://www.google.com/maps/place/Hydralic+Engineering+Lab,+Tamil+Nadu+Agricultural+University,+P+N+Pudur,+Coimbatore,+Tamil+Nadu+641013/@11.0176458,76.9339102,97m/data=!3m1!1e3!4m15!1m8!3m7!1s0x3ba858d9612e89a1:0x2039749908bf6b39!2sHydralic+Engineering+Lab,+Tamil+Nadu+Agricultural+University,+P+N+Pudur,+Coimbatore,+Tamil+Nadu+641013!3b1!8m2!3d11.0177037!4d76.9338322!16s%2Fg%2F11b8tdnvyh!3m5!1s0x3ba858d9612e89a1:0x2039749908bf6b39!8m2!3d11.0177037!4d76.9338322!16s%2Fg%2F11b8tdnvyh?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+    
+    civil: "https://www.google.com/maps/place/Department+of+Civil+Engineering,GCT/@11.0176841,76.9337934,144m/data=!3m1!1e3!4m6!3m5!1s0x3ba858d95871ffef:0xa5644f96d7cba892!8m2!3d11.0179996!4d76.9346648!16s%2Fg%2F11dx933_yk?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+    
+    eie: "https://www.google.com/maps/place/EEE+and+EIE+Department,+Tamil+Nadu+Agricultural+University,+P+N+Pudur,+Coimbatore,+Tamil+Nadu+641013/@11.0175,76.9349667,217m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3ba858dead1647e5:0x1f754e9115ef6a90!8m2!3d11.0175!4d76.9356104!16s%2Fg%2F1hhkqn1s1?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+   
+   production: "https://www.google.com/maps/place/Department+of+Production+And+Information+Technology+-+GCT/@11.0175,76.9349667,217m/data=!3m1!1e3!4m15!1m8!3m7!1s0x3ba858dead1647e5:0x1f754e9115ef6a90!2sEEE+and+EIE+Department,+Tamil+Nadu+Agricultural+University,+P+N+Pudur,+Coimbatore,+Tamil+Nadu+641013!3b1!8m2!3d11.0175!4d76.9356104!16s%2Fg%2F1hhkqn1s1!3m5!1s0x3ba858dea5253641:0xa42d7e90bdffa461!8m2!3d11.0174364!4d76.936354!16s%2Fg%2F11g6blfvtc?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+
+   boyshostel: "https://www.google.com/maps/search/Coffee/@11.0195427,76.934129,383m/data=!3m1!1e3!4m15!1m11!4m10!1m3!2m2!1d76.9352181!2d11.0195233!1m4!2m2!1d76.9352175!2d11.0195246!4e1!3e2!2m2!3m1!5e2?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+    
+   ncc: "https://www.google.com/maps/place/GCT+NCC+office/@11.0195502,76.9326352,912m/data=!3m1!1e3!4m6!3m5!1s0x3ba85941ab15c751:0x6a374f74e0f40e8c!8m2!3d11.0186954!4d76.9347444!16s%2Fg%2F11t10919zq?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+   
+   gctalumni: "https://www.google.com/maps/place/GCT+Alumni+Center/@11.0195502,76.9326352,912m/data=!3m1!1e3!4m6!3m5!1s0x3ba858de7c97afaf:0x1c5e1cb6d7d8a6d7!8m2!3d11.0176209!4d76.9386851!16s%2Fg%2F11dx98__y1?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+   
+   power: "https://www.google.com/maps/place/GCT+Powerhouse/@11.0200935,76.9333485,249m/data=!3m1!1e3!4m6!3m5!1s0x3ba85971565d653b:0x6ea62648d1a45ba7!8m2!3d11.0191834!4d76.9343835!16s%2Fg%2F11twh26bkg?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+   
+   workshop: "https://www.google.com/maps/place/Workshop/@11.0191647,76.9329062,358m/data=!3m1!1e3!4m6!3m5!1s0x3ba8590010676365:0xa49b97b959397a55!8m2!3d11.01871!4d76.9339679!16s%2Fg%2F11y65yz6ry?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",
+   
+   glass: "https://www.google.com/maps/place/2W9P%2BF2X,+Unnamed+Road,+Tamil+Nadu+Agricultural+University,+P+N+Pudur,+Coimbatore,+Tamil+Nadu+641013/@11.018753,76.9348766,57m/data=!3m1!1e3!4m6!3m5!1s0x3ba858dbfa736a6b:0x805a2326e4ea0178!8m2!3d11.0187305!4d76.9350702!16s%2Fg%2F11pvmgz1t1?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D",// ADD MORE LINKS HERE SAME FORMAT
+};
+
+// OPEN MAP
+function openMap(place) {
+    if(locations[place]) {
+        window.open(locations[place], "_blank");
+    } else {
+        alert("Location not added yet!");
+    }
+}
+
+// SEARCH
+function searchPlace() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(input) ? "block" : "none";
+    });
+}
+
+</script>
+
+</body>
+</html>
